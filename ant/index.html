@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蚂蚁怎么爬最短？｜把课本变活 · 初中数学 01</title>
+<meta name="description" content="一只蚂蚁要从纸盒的一个角走到对角。转动盒子，摊平两个面，再把你选的路折回去。">
+<meta name="theme-color" content="#11695e">
+<link rel="icon" href="../book.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hbbopenai-dev.github.io/textbook-alive/ant/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="把课本变活">
+<meta property="og:title" content="蚂蚁怎么爬最短？｜把课本变活 · 初中数学 01">
+<meta property="og:description" content="一只蚂蚁要从纸盒的一个角走到对角。转动盒子，摊平两个面，再把你选的路折回去。">
+<meta property="og:url" content="https://hbbopenai-dev.github.io/textbook-alive/ant/">
+<meta property="og:image" content="https://hbbopenai-dev.github.io/textbook-alive/ant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="蚂蚁怎么爬最短？｜把课本变活 · 初中数学 01，纸盒上的蚂蚁和它要去的小红旗">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../paper.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <path id="arrow" d="M3 12H21M14 5L21 12L14 19"/>
+    <path id="return" d="M21 12H3M10 5L3 12L10 19"/>
+    <path id="reset" d="M4 4V10H10M4 10A8.5 8.5 0 1 1 4.5 16"/>
+    <path id="close" d="M5 5L19 19M5 19L19 5"/>
+    <path id="pencil" d="M4 15L16 3Q17 2 18 3L21 6Q22 7 21 8L9 20L3 21ZM14 5L19 10M4 15L9 20"/>
+    <path id="sliders" d="M3 6H12M18 6H21M3 17H6M12 17H21M18 6A3 3 0 1 1 12 6A3 3 0 1 1 18 6M12 17A3 3 0 1 1 6 17A3 3 0 1 1 12 17"/>
+    <path id="play" fill="currentColor" d="M6 4V20L20 12Z"/>
+    <path id="pause" fill="currentColor" d="M5 4H9V20H5ZM15 4H19V20H15Z"/>
+    <path id="walk" d="M1 4L7 10M1 17L6 13M7 10L13 3L17 3M7 13L13 20L17 20M13 11H21M18 8L21 11L18 14"/>
+    <path id="spin" d="M6 9C3 10 1 11 1 13C1 18 23 18 23 13Q23 10 18 9M7 7L7 11L3 10M9 4L12 2L15 4V10L12 12L9 10ZM12 12V6L9 4M12 6L15 4"/>
+  </defs>
+</svg>
+<div class="desk" aria-hidden="true"></div>
+<main class="sheet lesson">
+  <div class="sheet-grain" aria-hidden="true"></div>
+  <header>
+    <a href="../index.html" class="tool back"><svg class="i" viewBox="0 0 24 24"><use href="#return"/></svg>试卷</a>
+    <h1><span class="num circled">01</span>蚂蚁怎么爬最短？</h1>
+    <nav aria-label="题目操作">
+      <button class="tool" id="resize"><svg class="i" viewBox="0 0 24 24"><use href="#sliders"/></svg>调尺寸</button>
+      <button class="tool" id="restart"><svg class="i" viewBox="0 0 24 24"><use href="#reset"/></svg>重做</button>
+      <button class="tool practice" id="change"><svg class="i" viewBox="0 0 24 24"><use href="#pencil"/></svg><span>换题练习</span></button>
+    </nav>
+  </header>
+  <div class="layout">
+    <section class="explore" aria-label="纸盒实验">
+      <p class="stem" id="question"></p>
+      <figure class="stage grid">
+        <figcaption>
+          <span>单位 · 厘米</span>
+          <button class="tool" id="atP" hidden>停在 P</button>
+          <button class="tool" id="home"><svg class="i" viewBox="0 0 24 24"><use href="#reset"/></svg>复位</button>
+        </figcaption>
+        <div class="viewport">
+          <canvas id="scene" tabindex="0" role="img" aria-label="三维纸盒" aria-describedby="rotateHint"></canvas>
+        </div>
+        <div class="hint" id="rotateHint"><svg class="i" viewBox="0 0 24 24"><use href="#spin"/></svg><span>拖动纸盒或用方向键旋转</span></div>
+      </figure>
+      <div class="experiment">
+        <div id="guesses">
+          <h2>你觉得，哪种走法可能最短？</h2>
+          <div class="options" role="group" aria-label="先选一种走法">
+            <button data-guess="edge"><svg viewBox="0 0 44 36"><use href="#cube"/><path class="trail" d="M4 31H28V13L40 5"/></svg>只沿棱走</button>
+            <button data-guess="inside"><svg viewBox="0 0 44 36"><use href="#cube"/><path class="trail" d="M4 31L40 5" stroke-dasharray="3 4"/></svg>穿过盒内</button>
+            <button data-guess="surface"><svg viewBox="0 0 44 36"><defs><path id="cube" d="M4 31V13L16 5H40V23L28 31ZM4 13H28V31M28 13L40 5"/></defs><use href="#cube"/><path class="trail" d="M4 31L13 13L40 5"/></svg>贴面斜走</button>
+          </div>
+        </div>
+        <div id="hands" hidden>
+          <div class="fold">
+            <button class="fold-end" id="fold">折回</button>
+            <input id="open" type="range" min="0" max="100" value="0" aria-label="两面展开进度">
+            <button class="fold-end" id="unfold">展开</button>
+            <button class="tool" id="run"><svg class="i" viewBox="0 0 24 24"><use href="#play"/></svg><span>蚂蚁出发</span></button>
+          </div>
+          <div class="options routes" id="routes" role="group" aria-label="选一组棱拼起来，查看对应路线"></div>
+        </div>
+        <div id="testPick" hidden>
+          <h2>哪张展开图的对角线最短？</h2>
+          <div class="options nets" id="nets" role="group" aria-label="选择展开图"></div>
+        </div>
+      </div>
+    </section>
+    <section class="board" aria-label="解题板书">
+      <div class="black">
+        <div id="lecture">
+          <div class="black-head"><h2>解题板书</h2><button class="tool" id="auto"><svg class="i" viewBox="0 0 24 24"><use href="#play"/></svg><span>自动讲解</span></button></div>
+          <ol class="steps" id="steps">
+            <li><button><span>1</span>读懂条件</button><div class="note"></div></li>
+            <li><button><span>2</span>沿公共棱展开</button><div class="note"></div></li>
+            <li><button><span>3</span>用勾股定理求路长</button><div class="note"></div></li>
+            <li><button><span>4</span>比较三种展开</button><div class="note"></div></li>
+            <li><button><span>5</span>折回去验一验</button><div class="note"></div></li>
+          </ol>
+          <div class="proof-link" hidden><button id="why">为什么只比三类？</button></div>
+          <div class="advance">
+            <button class="tool" id="prev"><svg class="i" viewBox="0 0 24 24"><use href="#return"/></svg>上一步</button>
+            <button id="next" class="gold"><span>下一步</span><svg class="i" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <form id="quiz" hidden>
+          <div class="black-head"><h2>独立练习</h2><span>换一组数字</span></div>
+          <div id="answering">
+            <label for="answer">沿表面最少走多少厘米？</label>
+            <div class="answer-row"><input id="answer" inputmode="decimal" autocomplete="off" maxlength="18" placeholder="填路长" aria-describedby="feedback"><span>厘米</span>
+              <button type="submit" class="gold">核对</button></div>
+          </div>
+          <p id="feedback" role="status"></p>
+          <div id="challenge" hidden>
+            <h3>为什么要把最长的棱单独留下？</h3>
+            <button type="button" id="reason">想一想，再看理由</button>
+            <div id="algebra" hidden>
+              设三条棱长为 <i>a ≤ b ≤ c</i>。把 <i>a</i> 和 <i>b</i> 拼起来，路长的平方是
+              <p class="eq">(a + b)² + c²<br>= a² + b² + c² + 2ab</p>
+              三种拼法只差最后一项。因为 <i>ab ≤ ac ≤ bc</i>，拼两条较短的棱、留下最长的棱，就能得到最短路。
+            </div>
+          </div>
+          <div class="advance"><button type="button" class="tool" id="toLesson">回看讲解</button><button type="button" class="tool" id="retry"><svg class="i" viewBox="0 0 24 24"><use href="#reset"/></svg>再做一次</button></div>
+        </form>
+        <div class="sr" id="announce" role="status"></div>
+      </div>
+      <div class="tray" aria-hidden="true"><i></i><i></i><b></b></div>
+    </section>
+  </div>
+</main>
+<dialog id="sizes" aria-labelledby="sizeTitle">
+  <form id="sizesForm">
+    <h2 id="sizeTitle">换个纸盒</h2>
+    <p>填入三条棱长，每条取 1 到 12 的整数，单位为厘米。</p>
+    <div class="fields">
+      <label>第一条<input type="number" min="1" max="12" required step="1" inputmode="numeric"></label>
+      <label>第二条<input type="number" min="1" max="12" required step="1" inputmode="numeric"></label>
+      <label>第三条<input type="number" min="1" max="12" required step="1" inputmode="numeric"></label>
+    </div>
+    <div class="size-actions"><button type="button" id="defaults">恢复原题</button><button class="primary">换好啦</button></div>
+    <button class="close" aria-label="取消修改" type="button"><svg class="i" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+  </form>
+</dialog>
+<dialog id="proof" aria-labelledby="proofTitle">
+  <h2 id="proofTitle">为什么只比三类？</h2>
+  <div class="proof-art"><canvas id="pair" role="img" aria-label="蓝色面含 A，黄色面含 B。P 是路线与一条交界棱的交点。"></canvas></div>
+  <ol>
+    <li>把含 A 的三个面涂蓝，含 B 的三个面涂黄。蚂蚁总得从蓝面走到黄面，取它在交界棱上经过的一点 P。</li>
+    <li>A 和 P 在同一个蓝面上，P 和 B 在同一个黄面上。把两段路分别拉直，路不会变长。即使原来绕过更多面，这一步也成立。</li>
+    <li>把这两个面摊平，再把整条路拉直，就得到了长方形的对角线。这次，过棱的位置可以改变。</li>
+    <li>交界棱共有六条。方向相同的两条会摊出一样大的长方形，所以只要比三类。</li>
+  </ol>
+  <button class="close" aria-label="关闭证明" type="button"><svg class="i" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+</dialog>
+<script src="geometry.js"></script>
+<script src="scene.js"></script>
+<script src="lesson.js"></script>
+</body></html>
